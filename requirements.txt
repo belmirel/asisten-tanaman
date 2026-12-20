@@ -1,0 +1,6 @@
+streamlit
+groq
+mcp>=1.2,<2
+sentence-transformers
+faiss-cpu
+python-dotenv
