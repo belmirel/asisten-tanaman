@@ -1,46 +1,59 @@
 # Asisten Perawatan Tanaman (RAG + MCP)
 
+Tema: Perawatan & Penyiraman Tanaman. Asisten chat yang menjawab kapan tanaman perlu disiram dan bagaimana merawatnya.
+
 ## Masalah
+Sulit tahu kapan tanaman perlu disiram dan bagaimana merawatnya. Aplikasi ini menggabungkan kondisi sensor terbaru (MCP) dengan panduan perawatan (RAG). Data sensor di sini adalah data dummy.
 
-Sulit tahu kapan tanaman perlu disiram dan bagaimana merawatnya. Data sensor di sini adalah data dummy.
+## Cara kerja
+Chat (Streamlit) -> LLM Groq -> memilih tool -> jawaban + bukti sumber.
 
-## Alur
+- `search_docs` (RAG, FAISS): mencari panduan di `docs/panduan_tanaman.md`.
+- `cek_sensor` dan `cek_jadwal` (MCP, SQLite): membaca kelembapan, suhu, dan jadwal siram.
 
-Chat (Streamlit) -> LLM Groq -> memilih `search\_docs` (RAG, FAISS) dan/atau `cek\_sensor`, `cek\_jadwal` (MCP, SQLite) -> jawaban + bukti sumber.
+## Setup
+Butuh Python 3.10 sampai 3.13 (diuji di 3.13) dan API key Groq.
 
-## Setup (Python 3.10+)
+Windows (PowerShell):
 
-&#x20;   python -m venv .venv
-    source .venv/bin/activate     # Windows: .venv\\Scripts\\activate
-    pip install -r requirements.txt
-    cp .env.example .env          # Windows: copy .env.example .env
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+```
 
-Isi `GROQ\_API\_KEY` di `.env`, lalu jalankan `streamlit run app.py`.
-Model embedding diunduh otomatis saat pencarian dokumen pertama.
+Mac/Linux:
 
-## Skenario demo
+```
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
 
-1. Normal: "Apakah cabai perlu disiram sekarang?"
-2. Tidak tersedia: "Bagaimana kondisi sensor tanaman anggrek?"
-3. Di luar topik: "Siapa presiden pertama Indonesia?"
+Buka file `.env`, lalu isi `GROQ_API_KEY` dengan key dari console.groq.com.
 
+## Menjalankan
+```
+streamlit run app.py
+```
+Buka `localhost:8501`. Model embedding diunduh otomatis saat pencarian dokumen pertama, jadi jawaban pertama bisa lebih lambat.
 
+## Contoh pertanyaan
+- Apakah cabai perlu disiram sekarang?
+- Bagaimana cara merawat tomat?
+- Kapan jadwal menyiram lidah buaya?
 
-\## Hasil uji coba
-
+## Hasil uji coba
 Skenario 1: pertanyaan normal dengan bukti sumber
 
-!\[Skenario 1](screenshots/skenario1.png)
-
-
+![Skenario 1](screenshots/skenario1.png)
 
 Skenario 2: informasi tidak tersedia
 
-!\[Skenario 2](screenshots/skenario2.png)
-
-
+![Skenario 2](screenshots/skenario2.png)
 
 Skenario 3: pertanyaan di luar topik
 
-!\[Skenario 3](screenshots/skenario3.png)
-
+![Skenario 3](screenshots/skenario3.png)
